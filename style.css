@@ -1,0 +1,210 @@
+/* 글로벌 설정 및 미니멀리즘 기본 */
+:root {
+    --color-primary: #007aff; /* 애플 블루 계열의 포인트 색상 */
+    --color-text: #1d1d1f;   /* 짙은 텍스트 색상 (Apple Dark Gray) */
+    --color-background: #f5f5f7; /* 밝은 배경색 (Apple Light Gray) */
+    --color-card: #ffffff;   /* 카드 배경색 */
+    --font-pretendard: 'Pretendard', sans-serif;
+    --max-width: 1024px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-pretendard);
+    background-color: var(--color-background);
+    color: var(--color-text);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+a {
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #0056b3;
+}
+
+/* 헤더 및 내비게이션 (깔끔하고 고정된) */
+header {
+    background-color: var(--color-card);
+    border-bottom: 1px solid #e3e3e3;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+}
+
+.logo {
+    font-weight: 700;
+    font-size: 1.4rem;
+    color: var(--color-text);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+}
+
+nav ul li {
+    margin-left: 30px;
+}
+
+nav ul a {
+    font-weight: 400;
+    font-size: 1rem;
+    color: var(--color-text);
+}
+
+/* 섹션 스타일 (넉넉한 여백) */
+.section-padding {
+    padding: 80px 0; /* 상하 넉넉한 여백 */
+    border-bottom: 1px solid #e3e3e3; /* 섹션 간 얇은 구분선 */
+}
+
+/* 주요 타이포그래피 */
+.main-title {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    font-weight: 300;
+    color: #4a4a4a;
+    max-width: 700px;
+    margin-bottom: 60px;
+}
+
+.section-heading {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 40px;
+    border-left: 5px solid var(--color-primary);
+    padding-left: 15px;
+}
+
+/* 스킬 그리드 */
+.skills-grid h2 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    color: var(--color-primary);
+}
+
+#skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    list-style: none;
+}
+
+#skill-list li {
+    background-color: var(--color-card);
+    border: 1px solid #dcdcdc;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    color: #4a4a4a;
+    transition: background-color 0.3s;
+}
+
+#skill-list li:hover {
+    background-color: #e3e3e3;
+}
+
+/* 프로젝트 카드 */
+.project-card {
+    background-color: var(--color-card);
+    padding: 30px;
+    margin-bottom: 30px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05); /* 은은한 그림자로 깊이감 부여 */
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.project-card h3 {
+    font-size: 1.5rem;
+    color: var(--color-text);
+    margin-bottom: 10px;
+}
+
+.project-card p {
+    color: #666;
+    margin-bottom: 15px;
+}
+
+.btn-link {
+    font-weight: 700;
+    font-size: 1rem;
+    display: inline-block;
+    color: var(--color-primary);
+}
+
+/* 연락처 정보 */
+.contact-info p {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+}
+
+/* 푸터 */
+footer {
+    text-align: center;
+    padding: 30px 20px;
+    font-size: 0.85rem;
+    color: #888;
+}
+
+/* 미디어 쿼리 (모바일 반응형) */
+@media (max-width: 768px) {
+    .main-title {
+        font-size: 2.5rem;
+    }
+
+    .subtitle {
+        font-size: 1rem;
+    }
+
+    .section-heading {
+        font-size: 1.8rem;
+    }
+    
+    header .container {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    nav ul {
+        margin-top: 10px;
+        padding-bottom: 10px;
+    }
+
+    nav ul li {
+        margin-left: 0;
+        margin-right: 20px;
+    }
+}
